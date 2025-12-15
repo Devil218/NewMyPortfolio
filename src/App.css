@@ -1,0 +1,209 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #0f172a;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 40%, #eef2ff 100%);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Dark mode */
+.dark body,
+body.dark {
+  color: #e2e8f0;
+  background: linear-gradient(180deg, #0b1020 0%, #0a0f1e 40%, #0b132b 100%);
+}
+
+.dark nav,
+body.dark nav {
+  background: rgba(10, 15, 30, 0.7);
+  border-bottom-color: #1e293b;
+}
+
+.dark .card,
+body.dark .card {
+  background: linear-gradient(180deg, #0f172a, #0b1020);
+  border-color: #1e293b;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.dark .btn,
+body.dark .btn {
+  background: #0b132b;
+  color: #93c5fd;
+  border-color: #1e3a8a;
+}
+
+.dark .btn.primary,
+body.dark .btn.primary {
+  background: #1d4ed8;
+  border-color: #1e40af;
+}
+
+.dark .muted,
+body.dark .muted { color: #94a3b8; }
+
+header, main, footer {
+  width: 100%;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section {
+  padding: 64px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .nav-links-desktop { display: flex !important; gap: 8px; }
+  .nav-hamburger { display: none !important; }
+}
+
+.card {
+  background: linear-gradient(180deg, #ffffff, #fafafa);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.06);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.10);
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid #0ea5e9;
+  color: #0369a1;
+  text-decoration: none;
+  background: white;
+  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.btn.primary {
+  background: #0ea5e9;
+  color: white;
+  border-color: #0284c7;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.10);
+}
+
+.muted {
+  color: #64748b;
+}
+
+.hero {
+  padding-top: 56px;
+}
+
+.headline {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.subhead {
+  font-size: clamp(16px, 2vw, 20px);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.1);
+  color: #0369a1;
+  border: 1px solid rgba(14, 165, 233, 0.25);
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e2e8f0;
+}
+.dark .timeline::before,
+body.dark .timeline::before { background: #1e293b; }
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 16px;
+}
+.timeline-dot {
+  position: absolute;
+  left: -2px;
+  top: 18px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #0ea5e9;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+}
+.dark .timeline-dot,
+body.dark .timeline-dot { border-color: #0b1020; }
+
+/* Experience expand animation */
+.exp-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 250ms ease;
+}
+.exp-body.open {
+  max-height: 400px;
+}
+
+/* Forms */
+.input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+.input:focus { outline: none; border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14,165,233,0.2); }
+.dark .input,
+body.dark .input { background: #0b132b; border-color: #1e293b; color: #e2e8f0; }
+.error { color: #b91c1c; font-size: 14px; }
